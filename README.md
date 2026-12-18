@@ -22,8 +22,15 @@ The application combines local speech recognition using **Faster-Whisper** with 
 
 Amni Desk works without relying on external APIs or cloud-based AI services for its command-processing pipeline.
 
+ 
 ## 🎬 Demo
 
+<p align="center">
+  <video src="amni_desk/Enregistrement%202026-12-19%20032744.mp4"
+         controls
+         width="100%">
+  </video>
+</p>
 
 
 ## 🚀 Key Features
