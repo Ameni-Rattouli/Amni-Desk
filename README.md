@@ -1,68 +1,205 @@
-# Amni Desk v0.2 — assistante vocale multilingue (Windows)
+# 🤖 Amni Desk
+### Your multilingual desktop assistant — no external APIs required.
 
-Dites « bonjour, ouvre YouTube » (en français, arabe, anglais…) et YouTube s'ouvre.
+<p align="center">
+  <strong>Voice & Text Interaction · Local Speech Recognition · Rule-Based NLP · Windows Automation</strong>
+</p>
 
-## Lancer (le plus simple)
-1. Installer **Python 3.11, 3.12 ou 3.13** depuis python.org (cocher **« Add python.exe to PATH »**).
-2. Double-cliquer sur **`LANCER.bat`**.
-   - Au premier lancement : création de l'environnement et installation (quelques minutes, Internet requis).
-   - Ensuite l'application s'ouvre directement.
-3. Au premier usage de la voix, le modèle de reconnaissance (≈ 460 Mo pour « small ») est téléchargé une fois, puis tout fonctionne en local.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.13-blue?logo=python" />
+  <img src="https://img.shields.io/badge/Interface-PySide6-41CD52?logo=qt" />
+  <img src="https://img.shields.io/badge/Speech-Faster--Whisper-orange" />
+  <img src="https://img.shields.io/badge/External%20APIs-Not%20Required-success" />
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows" />
+</p>
 
-### Ou à la main (PowerShell, dans ce dossier)
+
+## ✨ Overview
+
+**Amni Desk** is a multilingual desktop assistant developed in Python. It allows users to interact with their computer through voice or text commands.
+
+The application combines local speech recognition using **Faster-Whisper** with a rule-based Natural Language Processing (NLP) system to interpret commands and execute predefined actions, such as opening websites and launching Windows applications.
+
+Amni Desk works without relying on external APIs or cloud-based AI services for its command-processing pipeline.
+
+## 🎬 Demo
+
+
+
+## 🚀 Key Features
+
+- **Voice Interaction:** Give commands using your microphone.
+- **Text Interaction:** Enter commands directly through the application.
+- **Multilingual Recognition:** Recognize supported spoken languages using Faster-Whisper.
+- **Local Speech Recognition:** Process audio locally without an external speech API.
+- **Rule-Based NLP:** Normalize and interpret commands using predefined linguistic rules and aliases.
+- **Windows Application Launching:** Open supported applications such as Notepad, Calculator, Paint and File Explorer.
+- **Website Navigation:** Open supported websites and perform predefined web searches.
+- **Task History:** Keep track of recent interactions.
+- **Background Processing:** Run voice processing in a separate thread to keep the interface responsive.
+
+## 🧠 How It Works
+
+Amni Desk combines speech recognition, command interpretation and action execution.
+
+```text
+       USER
+         |
+    +----+----+
+    |         |
+   VOICE     TEXT
+    |         |
+    v         |
+ SoundDevice  |
+    |         |
+    v         |
+ NumPy        |
+ Audio        |
+ Processing   |
+    |         |
+    v         |
+ Faster-Whisper
+    |         |
+    +----+----+
+         |
+         v
+   Command Router
+         |
+   Rule-Based NLP
+         |
+         v
+  Proposed Action
+         |
+         v
+   Action Executor
+         |
+    +----+------+
+    |           |
+ Windows Apps  Websites
+         |
+         v
+    User Interface
+         |
+         v
+    JSON History
+```
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| PySide6 | Desktop graphical interface |
+| Faster-Whisper | Speech-to-text recognition |
+| Whisper | Pretrained speech recognition model |
+| CTranslate2 | Optimized local model inference |
+| SoundDevice | Microphone audio capture |
+| NumPy | Audio signal processing |
+| Rule-Based NLP | Command normalization and interpretation |
+| JSON | Settings and interaction history |
+| QThread | Background voice processing |
+| Webbrowser | Opening websites |
+| Subprocess / OS | Launching supported Windows applications |
+
+## 🏗️ Project Structure
+
+```text
+Amni-Desk/
+│
+├── amni_desk/
+│   ├── app.py
+│   │
+│   └── core/
+│       ├── voice.py
+│       ├── command_router.py
+│       ├── actions.py
+│       └── storage.py
+│
+├── tests/
+│   └── test_router.py
+│
+├── assets/
+│   ├── screenshots/
+│   └── demo/
+│
+├── main.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Ameni-Rattouli/Amni-Desk.git
+cd Amni-Desk
+```
+
+### 2. Create a virtual environment
+
+```bash
+py -3.13 -m venv .venv
+```
+
+### 3. Activate the environment
+
 ```powershell
-py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+### 5. Run the application
+
+```bash
 python main.py
 ```
 
-## Utilisation
-- Cliquer sur 🎙, parler, s'arrêter : l'écoute s'arrête toute seule après ~1 s de silence (ou recliquer sur 🎙).
-- Ou écrire la commande dans la barre et appuyer sur Entrée.
+**Note:** Faster-Whisper downloads the selected speech recognition model when it is first needed. The initial download requires an internet connection. Speech recognition and command processing then run locally.
 
-Exemples (dans n'importe quelle langue prise en charge) :
+## 🔐 Privacy & API Independence
 
-| Langue | Exemples |
-|---|---|
-| Français | « ouvre YouTube », « cherche des recettes sur Google », « ouvre la calculatrice » |
-| English | « open Gmail », « search for lofi music on YouTube » |
-| العربية | « افتح يوتيوب », « ابحث عن قطط في يوتيوب », « حل جوجل » |
-| Español / Deutsch / Italiano | « abre YouTube », « Öffne YouTube », « apri Gmail » |
+Amni Desk does not require an external API key for its current speech recognition and command interpretation pipeline.
 
-Une salutation seule (« bonjour », « hello », « السلام عليكم ») reçoit une réponse.
+- Audio transcription is performed locally using Faster-Whisper.
+- Command interpretation uses predefined rules and dictionaries.
+- Supported actions are executed through local Windows and browser interfaces.
+- Settings and interaction history are stored locally in JSON files.
 
-## Paramètres (menu « Paramètres »)
-- **Confirmation avant action** : désactivée par défaut ; à activer si vous voulez un « Oui/Non » à chaque fois.
-- **Langue** : « Automatique » détecte la langue tout seul. « Automatique — fr/ar/en » évite les erreurs de détection si vous ne parlez que ces trois langues.
-- **Modèle** : `small` (recommandé), `base` si l'ordinateur est lent, `medium` pour plus de précision.
+## 🧪 Testing
 
-## Sécurité
-Le texte dit ou écrit n'est jamais exécuté. Il sert seulement à choisir parmi des actions prévues à l'avance
-(sites web et applications listés dans `core/command_router.py` et `core/actions.py`). Impossible d'envoyer
-un e-mail, de supprimer un fichier ou de lancer une commande système.
+The project includes unit tests for command interpretation.
 
-## Si ça ne marche pas
-- **« Microphone inaccessible »** : Windows > Paramètres > Confidentialité et sécurité > Microphone, activer l'accès
-  et « Autoriser les applications de bureau ».
-- **« Impossible de charger le modèle »** : vérifier la connexion Internet (premier lancement seulement).
-- **Transcription lente** : choisir le modèle `base` dans Paramètres.
-- **Mots mal compris** : choisir « Automatique — fr/ar/en » et parler près du micro.
-- **Erreur au lancement** : supprimer le dossier `.venv` et relancer `LANCER.bat`.
+Run the tests with:
 
-## Ajouter un site ou une application
-Dans `amni_desk/core/command_router.py`, ajouter une ligne `Site(...)` (ou `App(...)`) avec ses noms dans chaque langue.
-Pour une application, ajouter aussi sa commande fixe dans `actions.py`.
-Tester : `python -m unittest discover -s tests -v`
-
-## Structure
-```text
-main.py                     point d'entrée
-LANCER.bat                  installation + lancement en un clic
-amni_desk/app.py            fenêtre principale
-amni_desk/core/command_router.py   compréhension des commandes (multilingue)
-amni_desk/core/actions.py          exécution des actions autorisées
-amni_desk/core/voice.py            micro + transcription (Faster-Whisper)
-amni_desk/core/storage.py          réglages et historique (~/.amni_desk)
-tests/test_router.py        tests automatiques
+```bash
+python -m pytest tests/
 ```
+
+## 🎯 Project Objectives
+
+Amni Desk was developed to explore the integration of:
+
+- Speech recognition and audio processing.
+- Multilingual command understanding.
+- Rule-based Natural Language Processing.
+- Desktop application development.
+- Windows task execution.
+
+
+
+**Ameni Rattouli**
+
+Master's Student in Data Science and Software Development.
+
+
+<p align="center">
+  <strong>Amni Desk — Making desktop interaction simpler through voice and text.</strong>
+</p>
