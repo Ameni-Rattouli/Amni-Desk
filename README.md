@@ -46,47 +46,46 @@ Amni Desk works without relying on external APIs or cloud-based AI services for 
 
 Amni Desk combines speech recognition, command interpretation and action execution.
 
-```text
-       USER
-         |
-    +----+----+
-    |         |
-   VOICE     TEXT
-    |         |
-    v         |
- SoundDevice  |
-    |         |
-    v         |
- NumPy        |
- Audio        |
- Processing   |
-    |         |
-    v         |
- Faster-Whisper
-    |         |
-    +----+----+
-         |
-         v
-   Command Router
-         |
-   Rule-Based NLP
-         |
-         v
-  Proposed Action
-         |
-         v
-   Action Executor
-         |
-    +----+------+
-    |           |
- Windows Apps  Websites
-         |
-         v
-    User Interface
-         |
-         v
-    JSON History
+```mermaid
+flowchart TB
+    U(["👤 USER"])
+
+    U --> V["🎤 VOICE"]
+    U --> T["⌨️ TEXT"]
+
+    V --> SD["SoundDevice"]
+    SD --> NP["NumPy<br/>Audio Processing"]
+    NP --> FW["Faster-Whisper"]
+
+    FW --> CR["Command Router"]
+    T --> CR
+
+    CR --> NLP["Rule-Based NLP"]
+    NLP --> PA["Proposed Action"]
+    PA --> AE["Action Executor"]
+
+    AE --> WA["Windows Apps"]
+    AE --> WB["Websites"]
+
+    WA --> UI["User Interface"]
+    WB --> UI
+    UI --> JH[("JSON History")]
+
+    classDef user fill:#fff3df,stroke:#e89b32,color:#7c4600,stroke-width:2px
+    classDef voice fill:#e0f2fe,stroke:#0284c7,color:#075985,stroke-width:2px
+    classDef text fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    classDef process fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-width:2px
+    classDef action fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+
+    class U user
+    class V,SD,NP,FW voice
+    class T text
+    class CR,NLP,PA process
+    class AE action
+    class WA,WB,UI,JH output
 ```
+
 
 ## 🛠️ Technologies Used
 
