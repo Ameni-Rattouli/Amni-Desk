@@ -25,15 +25,9 @@ Amni Desk works without relying on external APIs or cloud-based AI services for 
  
 ## 🎬 Demo
 
-<p align="center">
-  <a href="amni_desk/Enregistrement%202026-12-19%20032744.mp4">
-    ▶️ <strong>Watch Amni Desk Demo</strong>
-  </a>
-</p>
+https://github.com/user-attachments/assets/REMPLACE-PAR-TON-LIEN
 
-<p align="center">
-  <em>Video demonstration of Amni Desk — Voice and Text Interaction</em>
-</p>
+*Video demonstration of Amni Desk — Voice and Text Interaction.*
 
 
 ## 🚀 Key Features
